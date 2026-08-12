@@ -1,0 +1,1362 @@
+/* ==========================================================================
+   João de Carvalho & Pêgo Advocacia — Landing Page Direito do Trabalhador
+   Design System extraído da pasta /DS
+   Paleta: azul marinho + dourado + verde WhatsApp
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. TOKENS
+   -------------------------------------------------------------------------- */
+:root {
+  /* Azuis (fundo institucional) */
+  --azul-900: #0B1A2D;
+  --azul-800: #0D2742;
+  --azul-700: #111D2F;
+  --azul-600: #172841;
+  --azul-500: #22395C;
+  --azul-400: #284166;
+
+  /* Dourado (destaque / confiança) */
+  --ouro-500: #E5BB5D;
+  --ouro-400: #FFCB53;
+  --ouro-300: #FCEF9E;
+
+  /* Verde WhatsApp (ação) */
+  --zap-800: #0B6F1E;
+  --zap-500: #27A23E;
+  --zap-400: #2FBF4C;
+
+  /* Neutros */
+  --branco: #FFFFFF;
+  --creme: #F6F3EC;
+  --cinza-100: #EDEAE3;
+  --cinza-300: #C9C6BF;
+  --cinza-600: #4E4E50;
+  --preto: #181818;
+
+  /* Alerta */
+  --alerta-bg: #FFF4D6;
+  --alerta-borda: #E5BB5D;
+
+  /* Tipografia — manchete pesada para títulos, sans legível para leitura.
+     O contraste entre as duas é o que tira a página do ar de template. */
+  --fonte: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --fonte-titulo: "Archivo Black", "Montserrat", Impact, sans-serif;
+
+  /* Layout */
+  --container: 1140px;
+  --raio: 20px;
+  --raio-pill: 300px;
+
+  /* Sombras */
+  --sombra-card: 0 8px 28px rgba(0, 0, 0, 0.14);
+  --sombra-forte: 0 0 16px 12px rgba(0, 0, 0, 0.32);
+  --sombra-btn: 0 8px 20px rgba(11, 111, 30, 0.35);
+}
+
+/* --------------------------------------------------------------------------
+   2. RESET
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fonte);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--preto);
+  background: var(--azul-800);
+  overflow-x: hidden;
+  /* espaço para a barra fixa de WhatsApp no mobile */
+  padding-bottom: 74px;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1, h2, h3, h4 {
+  margin: 0 0 14px;
+  line-height: 1.15;
+  letter-spacing: -0.6px;
+  font-weight: 700;
+}
+
+h1, h2 {
+  font-family: var(--fonte-titulo);
+  font-weight: 400; /* Archivo Black já é pesada num peso só */
+  letter-spacing: -0.5px;
+}
+
+p {
+  margin: 0 0 16px;
+}
+
+ul, ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+strong, b {
+  font-weight: 800;
+}
+
+/* --------------------------------------------------------------------------
+   3. UTILITÁRIOS
+   -------------------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.container--estreito {
+  max-width: 860px;
+}
+
+/* Seções compactas — o DS usa 35–59px de respiro, layout denso */
+.secao {
+  padding: 44px 0;
+  position: relative;
+}
+
+.secao--escura {
+  background: var(--azul-800);
+  color: var(--branco);
+}
+
+.secao--escura-alt {
+  background: var(--azul-700);
+  color: var(--branco);
+}
+
+.secao--clara {
+  background: var(--creme);
+  color: var(--preto);
+}
+
+.secao--branca {
+  background: var(--branco);
+  color: var(--preto);
+}
+
+.centro {
+  text-align: center;
+}
+
+/* Título de seção no padrão do DS: linha 1 leve, linha 2 em destaque */
+.titulo-secao {
+  font-size: 31px;
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.5px;
+  margin-bottom: 10px;
+}
+
+/* Linha "kicker" acima do título — volta para a sans, para dar
+   respiro antes do peso da manchete */
+.titulo-secao .leve {
+  display: block;
+  font-family: var(--fonte);
+  font-weight: 600;
+  color: var(--ouro-500);
+  font-size: 17px;
+  line-height: 1.35;
+  letter-spacing: 0;
+  margin-bottom: 8px;
+}
+
+.secao--clara .titulo-secao .leve,
+.secao--branca .titulo-secao .leve {
+  color: #A9822A;
+}
+
+.subtitulo-secao {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.45;
+  opacity: 0.92;
+  margin-bottom: 22px;
+}
+
+.destaque-ouro {
+  color: var(--ouro-400);
+}
+
+.secao--clara .destaque-ouro,
+.secao--branca .destaque-ouro {
+  color: #A9822A;
+}
+
+/* Marca-texto amarela — reforço "povão" em pontos-chave.
+   Fundo sólido + texto escuro para funcionar nas seções claras E escuras. */
+.marcado {
+  background: var(--ouro-300);
+  color: var(--azul-900);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 800;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* --------------------------------------------------------------------------
+   4. BOTÕES
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--fonte);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  padding: 18px 30px;
+  border: 0;
+  border-radius: var(--raio-pill);
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+
+/* CTA principal — verde chapado com base sólida.
+   A borda inferior dá volume de botão de verdade, coisa que
+   o público reconhece como "apertável". Gradiente some. */
+.btn--zap {
+  background: var(--zap-500);
+  color: var(--branco);
+  box-shadow: 0 5px 0 var(--zap-800);
+}
+
+.btn--zap:hover {
+  background: var(--zap-400);
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 var(--zap-800);
+}
+
+.btn--zap:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--zap-800);
+}
+
+/* CTA secundário — contorno claro */
+.btn--linha {
+  background: transparent;
+  color: var(--branco);
+  border: 2px solid rgba(255, 255, 255, 0.55);
+}
+
+.btn--linha:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--branco);
+}
+
+.secao--clara .btn--linha,
+.secao--branca .btn--linha {
+  color: var(--azul-800);
+  border-color: var(--azul-500);
+}
+
+.secao--clara .btn--linha:hover,
+.secao--branca .btn--linha:hover {
+  background: rgba(13, 39, 66, 0.07);
+}
+
+.btn--bloco {
+  display: flex;
+  width: 100%;
+}
+
+.btn--grande {
+  font-size: 17px;
+  padding: 19px 22px;
+}
+
+.btn .ico-zap {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  fill: currentColor;
+}
+
+/* Pulso discreto para chamar atenção sem parecer propaganda agressiva */
+@keyframes pulso {
+  0%, 92%, 100% { transform: none; }
+  96% { transform: scale(1.025); }
+}
+
+.btn--pulso {
+  animation: pulso 3.4s ease-in-out infinite;
+}
+
+.btn--pulso:hover { animation: none; }
+
+/* Legenda abaixo do botão (padrão do DS: "Toque no botão para falar") */
+.legenda-botao {
+  font-size: 15px;
+  font-weight: 500;
+  opacity: 0.85;
+  margin: 12px 0 0;
+}
+
+/* --------------------------------------------------------------------------
+   5. CABEÇALHO
+   -------------------------------------------------------------------------- */
+.cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--azul-900);
+  border-bottom: 1px solid rgba(229, 187, 93, 0.28);
+}
+
+.cabecalho__interno {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 20px;
+  max-width: var(--container);
+  margin: 0 auto;
+}
+
+.cabecalho__logo img {
+  /* logo original é azul-escuro; invertida para uso sobre fundo escuro */
+  filter: brightness(0) invert(1);
+  width: 200px;
+  max-width: 52vw;
+}
+
+.cabecalho__btn {
+  font-size: 14px;
+  padding: 12px 18px;
+  white-space: nowrap;
+}
+
+.cabecalho__btn .ico-zap {
+  width: 19px;
+  height: 19px;
+}
+
+/* --------------------------------------------------------------------------
+   6. HERO
+   -------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(11, 26, 45, 0.94) 0%, rgba(13, 39, 66, 0.9) 60%, var(--azul-800) 100%),
+    radial-gradient(circle at 20% 15%, #22395C 0%, #0B1A2D 62%);
+  color: var(--branco);
+  padding: 38px 0 40px;
+  overflow: hidden;
+}
+
+/* Faixa dourada superior — sinaliza "documento oficial", gera confiança */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--ouro-500), var(--ouro-400), var(--ouro-500));
+}
+
+/* Tarja de assunto — retangular, como etiqueta impressa
+   em vez de pill de aplicativo */
+.hero__selo {
+  display: inline-block;
+  background: var(--ouro-400);
+  color: var(--azul-900);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  padding: 6px 13px;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: 33px;
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.8px;
+  margin-bottom: 16px;
+}
+
+.hero__sub {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.5;
+  margin-bottom: 24px;
+  opacity: 0.95;
+}
+
+.hero__acoes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+/* Linha de confiança + selos (pedido da copy: OAB e +3 mil famílias no CTA) */
+.hero__confianca {
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  padding-top: 18px;
+}
+
+/* Foto do advogado no hero — só entra no desktop, para o mobile
+   chegar no botão de WhatsApp o mais rápido possível */
+.hero__foto { display: none; }
+
+.selos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.selos--centro {
+  justify-content: center;
+  margin: 22px 0 0;
+}
+
+/* Credenciais — barra lateral dourada no lugar da caixa arredondada */
+.selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: rgba(255, 255, 255, 0.05);
+  border-left: 4px solid var(--ouro-500);
+  padding: 9px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.selo svg {
+  width: 20px;
+  height: 20px;
+  fill: var(--ouro-400);
+  flex-shrink: 0;
+}
+
+.hero__linha-confianca {
+  font-size: 14px;
+  opacity: 0.8;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   7. CHECKLIST INTERATIVO (Bloco 2)
+   -------------------------------------------------------------------------- */
+/* Instrução de uso do checklist — separada da frase que dá o contexto jurídico */
+.instrucao-checklist {
+  font-size: 16px;
+  font-weight: 600;
+  opacity: 0.7;
+  margin: 0 0 14px;
+}
+
+.checklist {
+  margin: 0 0 18px;
+  display: grid;
+  gap: 10px;
+}
+
+.checklist__item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--branco);
+  border: 2px solid var(--cinza-100);
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.12s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.checklist__item:hover {
+  border-color: var(--ouro-500);
+}
+
+.checklist__item:active {
+  transform: scale(0.995);
+}
+
+.checklist__item input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Caixa de check grande e chamativa — pedido explícito da copy */
+.checklist__caixa {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border: 3px solid var(--cinza-300);
+  border-radius: 9px;
+  background: var(--branco);
+  display: grid;
+  place-items: center;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.checklist__caixa svg {
+  width: 20px;
+  height: 20px;
+  stroke: var(--branco);
+  stroke-width: 3.4;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.checklist__item input:checked ~ .checklist__caixa {
+  background: var(--zap-500);
+  border-color: var(--zap-800);
+}
+
+.checklist__item input:checked ~ .checklist__caixa svg {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.checklist__item:has(input:checked) {
+  border-color: var(--zap-500);
+  background: #F1FBF3;
+}
+
+.checklist__item input:focus-visible ~ .checklist__caixa {
+  outline: 3px solid var(--azul-500);
+  outline-offset: 2px;
+}
+
+/* Resultado dinâmico do "quiz" */
+.resultado {
+  border-radius: 16px;
+  padding: 20px;
+  background: var(--azul-800);
+  color: var(--branco);
+  text-align: center;
+  box-shadow: var(--sombra-card);
+}
+
+.resultado__contador {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ouro-400);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 8px;
+}
+
+.resultado__texto {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 16px;
+}
+
+.resultado--ativo {
+  background: linear-gradient(167deg, var(--zap-800) 1%, var(--zap-500) 100%);
+}
+
+.resultado--ativo .resultado__contador {
+  color: var(--ouro-300);
+}
+
+/* Sobre o card verde, o botão verde sumiria — vira dourado para destacar */
+.resultado--ativo .btn--zap {
+  background-image: none;
+  background-color: var(--ouro-400);
+  color: var(--azul-900);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+}
+
+.resultado--ativo .btn--zap:hover {
+  background-color: var(--ouro-500);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34);
+}
+
+/* --------------------------------------------------------------------------
+   8. FAIXA DE CTA (repetida a cada 2 blocos)
+   -------------------------------------------------------------------------- */
+.faixa-cta {
+  background: linear-gradient(167deg, var(--azul-600) 1%, var(--azul-400) 100%);
+  color: var(--branco);
+  padding: 30px 0;
+  text-align: center;
+  border-top: 3px solid var(--ouro-500);
+  border-bottom: 3px solid var(--ouro-500);
+}
+
+.faixa-cta__titulo {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.25;
+  margin-bottom: 16px;
+}
+
+/* --------------------------------------------------------------------------
+   9. NOTA DE RODAPÉ DE SEÇÃO
+   -------------------------------------------------------------------------- */
+.nota {
+  font-size: 15px;
+  font-style: italic;
+  opacity: 0.85;
+  margin-bottom: 20px;
+}
+
+/* --------------------------------------------------------------------------
+   9b. LISTA "CONTA A RECEBER" (Bloco 4)
+   Formato de papel/extrato — linguagem visual que o público reconhece,
+   no lugar de um grid de cards iguais.
+   -------------------------------------------------------------------------- */
+.conta {
+  background: var(--branco);
+  border: 2px solid var(--azul-800);
+  border-radius: 6px;
+  box-shadow: 6px 6px 0 rgba(13, 39, 66, 0.16);
+  margin-bottom: 22px;
+  overflow: hidden;
+}
+
+.conta__cabecalho {
+  background: var(--azul-800);
+  color: var(--ouro-400);
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  text-align: center;
+  margin: 0;
+  padding: 12px 16px;
+}
+
+.conta__lista {
+  padding: 4px 18px;
+}
+
+.conta__lista li {
+  padding: 13px 0 13px 26px;
+  position: relative;
+  border-bottom: 2px dotted var(--cinza-300);
+}
+
+.conta__lista li:last-child {
+  border-bottom: 0;
+}
+
+/* Marcador quadrado dourado — mais "carimbo" do que ícone de app */
+.conta__lista li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20px;
+  width: 11px;
+  height: 11px;
+  background: var(--ouro-500);
+  border: 2px solid var(--azul-800);
+}
+
+.conta__item {
+  display: block;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--azul-800);
+}
+
+.conta__obs {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--cinza-600);
+  margin-top: 2px;
+}
+
+.conta__rodape {
+  background: var(--cinza-100);
+  border-top: 2px solid var(--azul-800);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--azul-800);
+  margin: 0;
+  padding: 14px 18px;
+}
+
+/* --------------------------------------------------------------------------
+   9c. LISTA "ISSO SERVE DE PROVA" (Bloco 5)
+   Lista direta com check verde. Sem card, sem ícone circular —
+   o peso fica no texto, que é o que a pessoa precisa ler.
+   -------------------------------------------------------------------------- */
+.serve-prova {
+  display: grid;
+  gap: 2px;
+  margin: 0 0 22px;
+}
+
+.serve-prova li {
+  position: relative;
+  padding: 11px 0 11px 40px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.serve-prova li:last-child {
+  border-bottom: 0;
+}
+
+/* Check desenhado em CSS — dois traços, sem depender de ícone */
+.serve-prova li::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 15px;
+  width: 9px;
+  height: 17px;
+  border: solid var(--zap-400);
+  border-width: 0 4px 4px 0;
+  transform: rotate(42deg);
+}
+
+/* --------------------------------------------------------------------------
+   10. TEXTO EXPLICATIVO (Blocos 3, 5, 6)
+   -------------------------------------------------------------------------- */
+.texto-bloco p {
+  font-size: 17px;
+  line-height: 1.62;
+}
+
+.texto-bloco .frase-forte {
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+/* Caixa de alerta de prazo (Bloco 6) */
+.alerta {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: var(--alerta-bg);
+  border: 2px solid var(--alerta-borda);
+  border-left: 8px solid var(--alerta-borda);
+  border-radius: 14px;
+  padding: 18px;
+  color: var(--preto);
+  margin: 20px 0;
+}
+
+.alerta__icone {
+  font-size: 26px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.alerta p {
+  font-size: 16px;
+  font-weight: 500;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Vem depois de `.alerta p` de propósito: mesma especificidade, precisa vencer */
+.alerta p.alerta__titulo {
+  font-size: 18px;
+  font-weight: 800;
+  margin: 0 0 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+/* --------------------------------------------------------------------------
+   11. COMO FUNCIONA (Bloco 7) — conversa + passos
+   -------------------------------------------------------------------------- */
+.funciona {
+  display: grid;
+  gap: 26px;
+  margin-bottom: 20px;
+}
+
+/* Demonstração de conversa ------------------------------------------------ */
+.conversa {
+  background: #ECE5DD;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.conversa__topo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  background: var(--zap-800);
+  padding: 11px 14px;
+}
+
+.conversa__foto {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--ouro-500);
+  color: var(--azul-800);
+  font-size: 13px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+.conversa__nome {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--branco);
+  line-height: 1.2;
+}
+
+.conversa__corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 16px 12px;
+}
+
+.balao {
+  position: relative;
+  max-width: 85%;
+  margin: 0;
+  padding: 9px 60px 9px 12px;
+  border-radius: 9px;
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #111;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.16);
+}
+
+.balao--pessoa {
+  align-self: flex-start;
+  background: var(--branco);
+  border-top-left-radius: 2px;
+}
+
+.balao--escritorio {
+  align-self: flex-end;
+  background: #D6F5C8;
+  border-top-right-radius: 2px;
+}
+
+.balao__hora {
+  position: absolute;
+  right: 10px;
+  bottom: 7px;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.42);
+}
+
+.conversa__aviso {
+  background: rgba(0, 0, 0, 0.06);
+  margin: 0;
+  padding: 9px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-style: italic;
+  color: #4A4A4A;
+  text-align: center;
+}
+
+/* Passos — texto numerado, sem card ---------------------------------------- */
+.passos {
+  counter-reset: passo;
+  display: grid;
+  gap: 18px;
+  align-content: center;
+}
+
+.passos li {
+  counter-increment: passo;
+  position: relative;
+  padding-left: 46px;
+  font-size: 16px;
+  line-height: 1.45;
+  opacity: 0.92;
+}
+
+.passos li::before {
+  content: counter(passo);
+  position: absolute;
+  left: 0;
+  top: -4px;
+  font-family: var(--fonte-titulo);
+  font-size: 31px;
+  line-height: 1;
+  color: var(--ouro-500);
+}
+
+.passos b {
+  display: block;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--branco);
+  margin-bottom: 1px;
+}
+
+/* --------------------------------------------------------------------------
+   12. SOBRE O ESCRITÓRIO (Bloco 8)
+   -------------------------------------------------------------------------- */
+.sobre {
+  display: grid;
+  gap: 22px;
+}
+
+.sobre__foto {
+  position: relative;
+  border-radius: var(--raio);
+  overflow: hidden;
+  box-shadow: 0 0 46px -28px rgba(0, 0, 0, 0.5);
+  aspect-ratio: 4 / 5;
+}
+
+/* Carimbo de inscrição na OAB — dado obrigatório do advogado,
+   apresentado como carimbo em vez de mais um badge arredondado */
+.carimbo {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  transform: rotate(-5deg);
+  background: rgba(11, 26, 45, 0.78);
+  border: 3px double var(--ouro-400);
+  border-radius: 3px;
+  color: var(--ouro-400);
+  padding: 7px 13px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.carimbo b {
+  display: block;
+  font-size: 15px;
+  letter-spacing: 0.6px;
+}
+
+.sobre__foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Números de credibilidade — faixa assinada, não três cards iguais */
+.numeros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  border-top: 3px solid var(--azul-800);
+  border-bottom: 1px solid var(--cinza-300);
+  padding: 14px 0;
+  margin: 20px 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--cinza-600);
+}
+
+.numeros span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.numeros b {
+  font-family: var(--fonte-titulo);
+  font-weight: 400;
+  font-size: 22px;
+  color: var(--azul-800);
+  letter-spacing: -0.5px;
+}
+
+/* Lista de credenciais */
+.credenciais {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.credencial {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.credencial svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  fill: var(--zap-500);
+  margin-top: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   13. FAQ (Bloco 9)
+   -------------------------------------------------------------------------- */
+.faq {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.faq__item {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(229, 187, 93, 0.3);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.faq__pergunta {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font-family: var(--fonte);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: left;
+  padding: 17px 16px;
+  cursor: pointer;
+}
+
+.faq__sinal {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--ouro-500);
+  color: var(--azul-800);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1;
+  transition: transform 0.25s ease;
+}
+
+.faq__item.aberto .faq__sinal {
+  transform: rotate(45deg);
+}
+
+.faq__resposta {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.faq__resposta p {
+  font-size: 16px;
+  line-height: 1.55;
+  margin: 0;
+  padding: 0 16px 18px;
+  opacity: 0.92;
+}
+
+/* --------------------------------------------------------------------------
+   14. CTA FINAL
+   -------------------------------------------------------------------------- */
+.cta-final {
+  background:
+    linear-gradient(167deg, rgba(11, 26, 45, 0.96) 1%, rgba(34, 57, 92, 0.94) 100%),
+    radial-gradient(circle at 80% 20%, #284166 0%, #0B1A2D 65%);
+  color: var(--branco);
+  text-align: center;
+  padding: 46px 0;
+  border-top: 4px solid var(--ouro-500);
+}
+
+.cta-final h2 {
+  font-size: 29px;
+  font-weight: 400;
+  line-height: 1.06;
+  margin-bottom: 12px;
+}
+
+.cta-final p {
+  font-size: 18px;
+  margin-bottom: 22px;
+}
+
+.aviso-lgpd {
+  font-size: 13px;
+  line-height: 1.5;
+  opacity: 0.7;
+  max-width: 560px;
+  margin: 20px auto 0;
+}
+
+.aviso-lgpd a {
+  text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   15. RODAPÉ
+   -------------------------------------------------------------------------- */
+.rodape {
+  background: var(--azul-900);
+  color: rgba(255, 255, 255, 0.8);
+  padding: 34px 0 28px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.rodape__logo {
+  filter: brightness(0) invert(1);
+  width: 210px;
+  max-width: 60%;
+  margin-bottom: 18px;
+}
+
+.rodape__grade {
+  display: grid;
+  gap: 22px;
+  margin-bottom: 22px;
+}
+
+.rodape__titulo {
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--ouro-400);
+  margin: 0 0 8px;
+}
+
+.rodape__lista li {
+  margin-bottom: 6px;
+}
+
+.rodape__lista a:hover {
+  color: var(--ouro-400);
+}
+
+.rodape__legal {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding-top: 18px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  opacity: 0.62;
+}
+
+.rodape__legal p {
+  margin-bottom: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   16. BOTÃO FLUTUANTE DE WHATSAPP (sempre visível)
+   -------------------------------------------------------------------------- */
+.zap-fixo {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 70;
+  background: var(--azul-900);
+  border-top: 2px solid var(--ouro-500);
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.zap-fixo .btn {
+  padding: 15px 14px;
+  font-size: 15.5px;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   17. ANIMAÇÃO DE ENTRADA
+   -------------------------------------------------------------------------- */
+.revelar {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.revelar.visivel {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .revelar { opacity: 1; transform: none; transition: none; }
+  .btn--pulso { animation: none; }
+  * { transition-duration: 0.01ms !important; }
+}
+
+/* --------------------------------------------------------------------------
+   18. RESPONSIVO — TABLET
+   -------------------------------------------------------------------------- */
+@media (min-width: 700px) {
+  body {
+    font-size: 18px;
+    padding-bottom: 0; /* barra fixa vira botão redondo */
+  }
+
+  .secao { padding: 56px 0; }
+
+  .titulo-secao { font-size: 40px; }
+  .titulo-secao .leve { font-size: 20px; }
+  .subtitulo-secao { font-size: 21px; }
+
+  .hero { padding: 56px 0 54px; }
+  .hero h1 { font-size: 46px; }
+  .hero__sub { font-size: 21px; max-width: 640px; }
+
+  .hero__acoes {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .btn--bloco { width: auto; display: inline-flex; }
+  .btn--grande { font-size: 18px; padding: 20px 34px; }
+  .zap-fixo .btn { font-size: 16px; padding: 16px 24px; }
+
+
+  .checklist { grid-template-columns: repeat(2, 1fr); }
+
+  .conta__lista {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 30px;
+    padding: 6px 22px 10px;
+  }
+
+  .faixa-cta__titulo { font-size: 26px; }
+
+  .cta-final h2 { font-size: 38px; }
+
+  .rodape__grade { grid-template-columns: repeat(2, 1fr); }
+
+  /* Texto do botão flutuante encurta fora do mobile */
+  .so-mobile { display: none; }
+
+  /* Botão flutuante redondo no canto */
+  .zap-fixo {
+    left: auto;
+    right: 24px;
+    bottom: 24px;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  .zap-fixo .btn {
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   19. RESPONSIVO — DESKTOP
+   -------------------------------------------------------------------------- */
+@media (min-width: 1000px) {
+  .secao { padding: 64px 0; }
+
+  .titulo-secao { font-size: 46px; }
+
+  .hero { padding: 72px 0 66px; }
+  .hero h1 { font-size: 56px; letter-spacing: -1.6px; }
+  .hero__sub { font-size: 22px; }
+
+  .hero__grade {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 44px;
+    align-items: center;
+  }
+
+  /* No desktop entra a foto e os selos ficam empilhados embaixo dela */
+  .hero__foto {
+    display: block;
+    aspect-ratio: 4 / 5;
+    max-height: 400px;
+    margin: 0 auto 20px;
+    border-radius: var(--raio);
+    overflow: hidden;
+    border: 1px solid rgba(229, 187, 93, 0.35);
+    box-shadow: 0 0 46px -20px rgba(0, 0, 0, 0.7);
+  }
+
+  .hero__foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero__confianca {
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    padding-top: 18px;
+  }
+
+  .selos { flex-direction: column; align-items: stretch; }
+  .selos--centro { flex-direction: row; }
+
+
+  /* Conversa de um lado, passos do outro */
+  .funciona {
+    grid-template-columns: 1fr 0.85fr;
+    gap: 44px;
+    align-items: center;
+  }
+
+  .sobre {
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .rodape__grade { grid-template-columns: 1.4fr 1fr 1fr; }
+
+  .cta-final { padding: 64px 0; }
+  .cta-final h2 { font-size: 44px; }
+}
